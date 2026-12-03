@@ -1,0 +1,20 @@
+# Secretos: llaves de API y configuración privada
+.env
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Compilación del ESP32
+build/
+sdkconfig.old
+
+# Audio y modelos (pesados, se generan o se descargan)
+*.wav
+*.onnx
+*.tflite
+
+# Sistema y editor
+.DS_Store
+.vscode/
