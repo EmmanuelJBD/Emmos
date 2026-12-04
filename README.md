@@ -36,3 +36,12 @@ LLM to generate responses.
 - MG90S servo (head rotation)
 - SK6812 RGBW LED strip (light halo)
 - 3D-printed body (PLA/PETG)
+
+## Setup (WSL)
+
+Audio capture in WSL needs ALSA routed through PulseAudio:
+
+```bash
+sudo apt install -y libportaudio2 libasound2-plugins
+printf 'pcm.!default { type pulse }\nctl.!default { type pulse }\n' > ~/.asoundrc
+```
