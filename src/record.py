@@ -3,7 +3,7 @@ import sounddevice as sd
 from scipy.io import wavfile
 
 SAMPLE_RATE = 16000  # samples per second
-DURATION = 3         # seconds
+DURATION = 6      # seconds
 
 num_samples = SAMPLE_RATE * DURATION
 
