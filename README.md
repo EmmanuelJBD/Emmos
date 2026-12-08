@@ -45,3 +45,32 @@ Audio capture in WSL needs ALSA routed through PulseAudio:
 sudo apt install -y libportaudio2 libasound2-plugins
 printf 'pcm.!default { type pulse }\nctl.!default { type pulse }\n' > ~/.asoundrc
 ```
+## Benchmarks
+
+### Speech-to-text (Whisper)
+
+Measured with `faster-whisper` on CPU (WSL2), `int8` quantization,
+on a 6 s recording at 16 kHz mono.
+
+Test phrase (13 words):
+"Hola EmmOS, ¿qué temperatura hace hoy en Barranquilla? Prende la luz del cuarto."
+
+| Configuration             | Errors | WER  | Time   | RTF  |
+|---------------------------|--------|------|--------|------|
+| `base`                    | 3      | 23 % | 1.07 s | 0.18 |
+| `small`                   | 3      | 23 % | 2.58 s | 0.43 |
+| `base` + initial prompt   | 2      | 15 % | 1.47 s | 0.25 |
+| `small` + initial prompt  | 1      | 8 %  | 2.59 s | 0.43 |
+
+- **WER** (Word Error Rate) = word errors / total words.
+- **RTF** (Real-Time Factor) = processing time / audio duration.
+  RTF < 1 means faster than real time.
+- `initial_prompt="EmmOS, Barranquilla"` fixed the invented wake word
+  ("hemos" → "EmmOS") at almost no cost.
+
+**Decision:** `base` + initial prompt. Same accuracy class as `small` on this
+test, ~2× faster, and it leaves room in the 2–3 s latency budget for the LLM
+and text-to-speech.
+
+**Limitations:** single phrase (n = 1) and single run per configuration.
+To do: evaluate on ~20 phrases and average 5 runs each.
