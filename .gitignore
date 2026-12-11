@@ -18,3 +18,5 @@ sdkconfig.old
 # Sistema y editor
 .DS_Store
 .vscode/
+models/
+
