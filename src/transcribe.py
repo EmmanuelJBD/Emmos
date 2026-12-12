@@ -1,4 +1,3 @@
-
 import time
 
 import numpy as np
@@ -6,26 +5,21 @@ from scipy.io import wavfile
 from faster_whisper import WhisperModel
 
 MODEL_SIZE = "base"
+INITIAL_PROMPT = "EmmOS, Barranquilla"
 
-# 1. Load the recording
-sample_rate, audio = wavfile.read("test.wav")
-print("Loaded:", audio.shape, audio.dtype, sample_rate, "Hz")
-
-# 2. Convert int16 -> float32 in [-1, 1]
-audio = audio.astype(np.float32) / 32768
-
-# 3. Make it 1-D
-audio = audio.flatten()
-print("Converted:", audio.shape, audio.dtype)
-
-# 4. Load the model (slow, done once)
 model = WhisperModel(MODEL_SIZE, device="cpu", compute_type="int8")
 
-# 5. Transcribe and time it
-start = time.time()
-segments, info = model.transcribe(audio, language="es", initial_prompt="EmmOS, Barranquilla")
-text = "".join(segment.text for segment in segments).strip()
-elapsed = time.time() - start
 
-print("Text:", text)
-print(f"Took {elapsed:.2f} s")
+def transcribe(audio):
+    """Convert int16 samples at 16 kHz to text."""
+    audio = audio.astype(np.float32).flatten() / 32768
+    segments, _ = model.transcribe(audio, language="es", initial_prompt=INITIAL_PROMPT, vad_filter=True, condition_on_previous_text=False,)
+    return "".join(segment.text for segment in segments).strip()
+
+
+if __name__ == "__main__":
+    _, audio = wavfile.read("test.wav")
+    start = time.time()
+    text = transcribe(audio)
+    print("Text:", text)
+    print(f"Took {time.time() - start:.2f} s")

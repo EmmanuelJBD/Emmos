@@ -3,17 +3,20 @@ import sounddevice as sd
 from scipy.io import wavfile
 
 SAMPLE_RATE = 16000  # samples per second
-DURATION = 6      # seconds
+DURATION = 6         # seconds
 
-num_samples = SAMPLE_RATE * DURATION
+def record_audio(duration=DURATION):
+    """Record from the default microphone and return 1-D int16 samples."""
+    num_samples = SAMPLE_RATE * duration
+    audio = sd.rec(num_samples, samplerate=SAMPLE_RATE, channels=1, dtype="int16")
+    sd.wait()
+    return audio.flatten()
 
-print("Recording...")
-audio = sd.rec(num_samples, samplerate=SAMPLE_RATE, channels=1, dtype="int16")
-sd.wait()
-print("Done.")
 
-wavfile.write("test.wav", SAMPLE_RATE, audio)
-
-print("Shape:", audio.shape)
-print("Dtype:", audio.dtype)
-print("Max abs value:", np.max(np.abs(audio.astype(np.int32))))
+if __name__ == "__main__":
+    print("Recording...")
+    audio = record_audio()
+    print("Done.")
+    wavfile.write("test.wav", SAMPLE_RATE, audio)
+    print("Shape:", audio.shape)
+    print("Max abs value:", np.max(np.abs(audio.astype(np.int32))))
