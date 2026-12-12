@@ -5,7 +5,7 @@ from scipy.io import wavfile
 from faster_whisper import WhisperModel
 
 MODEL_SIZE = "base"
-INITIAL_PROMPT = "EmmOS, Barranquilla"
+INITIAL_PROMPT = "EmmOS, Emmanuel, Barranquilla"
 
 model = WhisperModel(MODEL_SIZE, device="cpu", compute_type="int8")
 

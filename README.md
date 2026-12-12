@@ -54,7 +54,7 @@ emmos/
   - [x] Speech-to-text (Whisper)
   - [x] LLM chat with memory (Groq)
   - [x] Text-to-speech (Piper)
-  - [ ] Full voice-to-voice loop (`main.py`)
+  - [X] Full voice-to-voice loop (`main.py`)
 - [ ] Stage 2: FastAPI server in Docker
 - [ ] Stage 3: ESP32-S3 client
 - [ ] Stage 4: On-device wake word
