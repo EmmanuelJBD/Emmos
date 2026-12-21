@@ -64,15 +64,15 @@ talking. Say "adiós" to exit.
 ## Roadmap
 
 - [x] Stage 0: Development environment
-- [ ] Stage 1: Voice assistant on PC
+- [x] Stage 1: Voice assistant on PC
   - [x] Audio recording
   - [x] Speech-to-text (Whisper)
   - [x] LLM chat with memory (Groq)
   - [x] Text-to-speech (Piper)
   - [x] Full voice-to-voice loop (`main.py`)
   - [x] End-of-speech detection (RMS endpointing)
-  - [ ] Tool calling (time, weather)
 - [ ] Stage 2: FastAPI server in Docker
+  - [ ] Tool calling (time, weather)
 - [ ] Stage 3: ESP32-S3 client
 - [ ] Stage 4: On-device wake word
 - [ ] Stage 5: Vision
