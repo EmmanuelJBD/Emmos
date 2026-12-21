@@ -1,6 +1,6 @@
 import time
 
-from record import record_audio
+from record import record_until_silence
 from transcribe import transcribe
 from llm import ask
 from speak import speak
@@ -11,8 +11,10 @@ EXIT_WORDS = ("adiós", "adios", "apágate", "salir")
 def main():
     print("EmmOS listo. Di 'adiós' para terminar.")
     while True:
-        input("\nPresiona Enter y habla (6 s)...")
-        audio = record_audio()
+        print("\nEscuchando...")
+        audio = record_until_silence()
+        if audio.size == 0:
+            continue
 
         start = time.time()
         text = transcribe(audio)
